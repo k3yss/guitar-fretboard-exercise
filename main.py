@@ -7,11 +7,23 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_CENTER
 
 def generate_exercise_data():
-    """Generate one exercise worth of data (12 rows)"""
+    """Generate one exercise worth of data (12 rows) with no repeated fret numbers"""
     exercise_data = []
+
+    # Create list of available fret numbers (1-12)
+    available_frets = list(range(1, 13))
+    random.shuffle(available_frets)
+
     for i in range(12):
-        fret1 = random.randint(1, 12)
-        fret2 = random.randint(1, 12)
+        # Use the shuffled fret numbers - each number appears exactly once
+        fret1 = available_frets[i]
+
+        # Create a second shuffled list for the second column
+        if i == 0:
+            available_frets_2 = list(range(1, 13))
+            random.shuffle(available_frets_2)
+        fret2 = available_frets_2[i]
+
         exercise_data.append([fret1, '', fret2, ''])
     return exercise_data
 
